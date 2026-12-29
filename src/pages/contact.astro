@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro';
+import { site, services } from '../data/site';
+---
+<Base title="Contact | RK Group of Company" description="Call +91 91089 48566 or +91 80881 09361, email, or prepare an enquiry. Head office: #7, 3rd Cross, JP Nagar 6th Phase, Bangalore South 560 078." solid cta={false}>
+  <section class="top-c"><div class="wrap grid">
+    <div class="left">
+      <h1>Tell us about the site</h1>
+      <p class="lead">Fill in what you know. Your answers become a ready-to-send message for email or WhatsApp, addressed to our office.</p>
+      <dl>
+        <div><dt>Phone</dt><dd>{site.phones.map(p => <a class="big" href={`tel:${p.tel}`}>{p.label}</a>)}</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`} style="overflow-wrap:anywhere">{site.email}</a></dd></div>
+        <div><dt>Head office</dt><dd>{site.address.street},<br />{site.address.city}, {site.address.pinText}<br /><a href={site.map} target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+      </dl>
+    </div>
+    <form id="enquiry" novalidate data-email={site.email} data-wa={site.whatsapp}>
+      <h2 class="vh">Enquiry</h2>
+      <div class="f half"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required /><p class="err" id="name-e" hidden>Enter your name.</p></div>
+      <div class="f half"><label for="org">Organisation <small>optional</small></label><input id="org" name="org" autocomplete="organization" /></div>
+      <div class="f half"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required /><p class="err" id="phone-e" hidden>Enter a phone number with at least 10 digits.</p></div>
+      <div class="f half"><label for="email">Email <small>optional</small></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" /><p class="err" id="email-e" hidden>Check the email address, for example name@company.in.</p></div>
+      <div class="f half"><label for="service">Service</label><select id="service" name="service"><option value="">Not sure yet</option>{services.map(s => <option value={s.name} data-slug={s.slug}>{s.name}</option>)}</select></div>
+      <div class="f half"><label for="place">Site location <small>optional</small></label><input id="place" name="place" autocomplete="off" /></div>
+      <div class="f"><label for="msg">What needs doing?</label><textarea id="msg" name="msg" rows="5" required></textarea><p class="err" id="msg-e" hidden>Describe the work in a line or two.</p></div>
+      <div class="f btns"><button class="btn" type="submit" value="mail">Send by email</button>{site.whatsapp && <button class="btn line" type="submit" value="wa">Send on WhatsApp</button>}<button class="btn line" type="submit" value="copy">Copy the message</button></div>
+      <p class="f done" id="done" role="status"></p>
+    </form>
+  </div></section>
+  <section class="end"><Pic view="over" alt="Evening view over a substation and transmission line" /></section>
+</Base>
+<style>
+  .top-c { background: var(--blue); color: #fff; padding-bottom: clamp(56px, 7vw, 104px); } .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px clamp(36px, 6vw, 96px); padding-top: clamp(32px, 5vw, 72px); align-items: start; } h1 { font-size: clamp(2.4rem, 4.8vw, 4.1rem); } .lead { margin-top: 18px; }
+  dl { margin-top: 36px; } dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid rgb(255 255 255 / .4); } dt { font-weight: 600; } dd a { display: inline-block; padding: 2px 0; } .big { display: block !important; font-size: 1.6rem; font-weight: 700; font-stretch: 108%; line-height: 1.35; text-decoration: none; white-space: nowrap; } .big:hover { text-decoration: underline; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #fff; color: var(--ink); padding: clamp(22px, 3.2vw, 44px); border-radius: 14px; } .f { grid-column: 1 / -1; } .half { grid-column: span 1; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; } label small { font-weight: 400; font-size: .95rem; color: var(--ink-2); }
+  input, select, textarea { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 1.0625rem; color: var(--ink); background: #fff; border: 2px solid #8a93bd; border-radius: 6px; } textarea { resize: vertical; line-height: 1.45; } select { appearance: none; padding-right: 44px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231c1047' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 16px center; }
+  :is(input, select, textarea):focus { outline: 3px solid var(--orange); outline-offset: 0; border-color: var(--navy); } [aria-invalid='true'] { border-color: #b3261e; } .err { margin-top: 6px; color: #b3261e; font-weight: 550; } .done { font-weight: 550; } .done:empty { display: none; }
+  .end :global(img) { width: 100%; height: clamp(240px, 36vw, 520px); object-fit: cover; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } } @media (max-width: 560px) { form { grid-template-columns: 1fr; margin-inline: calc(var(--gut) * -1 + 10px); } .half { grid-column: 1; } dl > div { grid-template-columns: 1fr; gap: 4px; } .btns .btn { flex: 1 1 100%; } }
+</style>
+<script>
+  const f = document.getElementById('enquiry') as HTMLFormElement, done = document.getElementById('done')!, KEY = 'rk-enquiry';
+  const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement, names = ['name', 'org', 'phone', 'email', 'service', 'place', 'msg'];
+  // keep an unfinished enquiry if the page is reloaded
+  try { const d = JSON.parse(sessionStorage.getItem(KEY) || '{}'); names.forEach(n => { if (d[n]) el(n).value = d[n]; }); } catch {}
+  const pre = new URLSearchParams(location.search).get('service');
+  if (pre) { const o = f.querySelector<HTMLOptionElement>(`option[data-slug="${CSS.escape(pre)}"]`); if (o) o.selected = true; }
+  f.addEventListener('input', () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map(n => [n, el(n).value])))); } catch {} });
+  const rules: Record<string, (v: string) => boolean> = { name: v => v.length > 1, phone: v => v.replace(/\D/g, '').length >= 10, email: v => !v || /^\S+@\S+\.\S+$/.test(v), msg: v => v.length > 3 };
+  const check = (n: string) => { const ok = rules[n](el(n).value.trim()), e = document.getElementById(n + '-e')!; e.hidden = ok; ok ? (el(n).removeAttribute('aria-invalid'), el(n).removeAttribute('aria-describedby')) : (el(n).setAttribute('aria-invalid', 'true'), el(n).setAttribute('aria-describedby', n + '-e')); return ok; };
+  Object.keys(rules).forEach(n => el(n).addEventListener('blur', () => { if (el(n).value || el(n).hasAttribute('aria-invalid')) check(n); }));
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); done.textContent = '';
+    const bad = Object.keys(rules).filter(n => !check(n)); if (bad.length) { el(bad[0]).focus(); return; }
+    const v = (n: string) => el(n).value.trim(), service = v('service') || 'General enquiry';
+    const text = [`Enquiry: ${service}`, '', v('msg'), '', v('place') && `Site: ${v('place')}`, `Name: ${v('name')}`, v('org') && `Organisation: ${v('org')}`, `Phone: ${v('phone')}`, v('email') && `Email: ${v('email')}`].filter((x, i) => x !== '' || i === 1 || i === 3).filter(x => x !== false).join('\n');
+    const how = (e.submitter as HTMLButtonElement | null)?.value || 'mail', a = document.createElement('a'), to = f.dataset.email!;
+    if (how === 'copy') {
+      try { await navigator.clipboard.writeText(text); done.textContent = `Message copied. Paste it into an email to ${to}.`; } catch { done.textContent = 'Your browser blocked copying. Use email or WhatsApp instead.'; }
+      return;
+    }
+    if (how === 'wa') { a.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(text)}`; a.target = '_blank'; a.rel = 'noopener'; done.textContent = 'WhatsApp should open with your message filled in. Press send there to finish.'; }
+    else { a.href = `mailto:${to}?subject=${encodeURIComponent(`Enquiry: ${service}`)}&body=${encodeURIComponent(text)}`; done.textContent = `Your email app should open with the message filled in. Press send there to finish. If nothing opens, copy the message and email it to ${to}.`; }
+    document.body.append(a); a.click(); a.remove();
+  });
+</script>

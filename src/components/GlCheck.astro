@@ -1,0 +1,14 @@
+<script is:inline>
+  // Decide before first paint whether this device should get the live 3D route.
+  // Reduced motion, data saver, very low memory or software-only graphics keep the stills.
+  (function (h, n) {
+    try {
+      var c = n.connection || {}, test = /[?&]gl\b/.test(location.search);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '') || (n.deviceMemory || 4) < 2) return;
+      var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !test }); if (!g) return;
+      var i = g.getExtension('WEBGL_debug_renderer_info'), r = i ? String(g.getParameter(i.UNMASKED_RENDERER_WEBGL)) : '';
+      if (test || !/swiftshader|llvmpipe|software|basic render/i.test(r)) h.classList.add('gl');
+      var l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext();
+    } catch (e) {}
+  })(document.documentElement, navigator);
+</script>

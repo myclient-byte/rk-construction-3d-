@@ -1,0 +1,23 @@
+---
+// Voltage scope of each Karnataka contractor licence, on a log scale from 100 V.
+import { licences } from '../data/site';
+const max = 800000, pos = (v: number) => (Math.log10(v) - 2) / (Math.log10(max) - 2) * 100;
+const ticks: [number, string][] = [[230, '230 V'], [11000, '11 kV'], [66000, '66 kV'], [400000, '400 kV']];
+---
+<figure class="lic">
+  <div class="rows">
+    {licences.map(l => <div class:list={['row', { rk: l.rk }]}>
+      <p><b>{l.name}</b><span>{l.limit}</span></p>
+      <div class="bar"><i style={`width:${pos(l.v).toFixed(1)}%`}></i></div>
+    </div>)}
+    <div class="axis" aria-hidden="true">{ticks.map(([v, t]) => <span style={`left:${pos(v).toFixed(1)}%`}>{t}</span>)}</div>
+  </div>
+  <figcaption>Voltage scope of electrical contractor licences in Karnataka. Source: <a href="https://www.legitquest.com/act/karnataka-licensing-of-electrical-contractors-special-wiring-permit-and-grant-of-certificates-and-permits-to-electrical-supervisors-and-wiremen-rules-2012/AB0B" target="_blank" rel="noopener">Karnataka contractor licensing rules, 2012, rule 11</a>.</figcaption>
+</figure>
+<style>
+  .lic { width: 100%; } .rows { position: relative; } .row { padding-bottom: 18px; } .row p { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; } .row span { color: var(--ink-2); }
+  .bar { height: 22px; background: var(--track); } .bar i { display: block; height: 100%; background: var(--blue); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+  .rk p { font-size: 1.3rem; } .rk b { font-weight: 700; } .rk span { color: var(--ink); } .rk .bar { height: 52px; } .rk .bar i { background: var(--orange); clip-path: polygon(0 0, 100% 0, calc(100% - 19px) 100%, 0 100%); }
+  .axis { position: relative; height: 30px; border-top: 2px solid var(--ink); } .axis span { position: absolute; transform: translateX(-50%); padding-top: 8px; font-size: .95rem; white-space: nowrap; } .axis span::before { content: ''; position: absolute; left: 50%; top: 0; height: 7px; width: 2px; background: var(--ink); }
+  figcaption { margin-top: 16px; font-size: .95rem; color: var(--ink-2); max-width: 46em; }
+</style>

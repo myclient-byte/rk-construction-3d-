@@ -1,0 +1,33 @@
+---
+import logo from '../assets/logo/h-white.svg?url';
+import { site, services } from '../data/site';
+const { solid = false } = Astro.props;
+const here = Astro.url.pathname;
+const nav = [['/services/', 'Services'], ['/about/', 'About'], ['/clients/', 'Clients'], ['/contact/', 'Contact']];
+---
+<header class:list={['top', { solid }]}>
+  <div class="wrap">
+    <a class="logo" href="/"><img src={logo} alt="RK Group of Company, home" width="252" height="42" /></a>
+    <nav aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{t}</a>)}</nav>
+    <a class="call" href={`tel:${site.phones[0].tel}`}>{site.phones[0].label}</a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu
+      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M5 2h17M2.5 8h17M0 14h17" stroke="currentColor" stroke-width="2.4" /></svg>
+    </button>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="in">
+    <div class="hd"><img src={logo} alt="" width="216" height="36" /><button type="button" data-close>Close</button></div>
+    <nav class="big" aria-label="Menu">
+      <a href="/">Home</a><a href="/services/">Services</a>
+      <div class="sub">{services.map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}</div>
+      <a href="/about/">About</a><a href="/clients/">Clients</a><a href="/contact/">Contact</a>
+    </nav>
+    <div class="ft">{site.phones.map(p => <a href={`tel:${p.tel}`}>{p.label}</a>)}</div>
+  </div>
+</dialog>
+<script>
+  const d = document.getElementById('menu') as HTMLDialogElement, b = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  b.addEventListener('click', () => d.showModal());
+  d.addEventListener('click', e => { const t = e.target as HTMLElement; if (t === d || t.closest('[data-close],a')) d.close(); });
+</script>

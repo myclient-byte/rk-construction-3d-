@@ -1,0 +1,15 @@
+---
+// Art-directed still from the RK world: wide on desktop, square or tall on phones.
+import { getImage } from 'astro:assets';
+interface Props { view: string; alt?: string; phone?: 'square' | 'tall'; eager?: boolean; sizes?: string; class?: string; }
+const { view, alt = '', phone = 'square', eager = false, sizes = '100vw', class: cls } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/world/*.png', { eager: true });
+const pick = (k: string) => all[`../assets/world/${k}-${view}.png`].default;
+const wide = pick('wide'), small = pick(phone);
+const w = await getImage({ src: wide, format: 'webp', quality: 80, widths: [1100, 1920], sizes });
+const s = await getImage({ src: small, format: 'webp', quality: 78, widths: [600, 1000], sizes: '100vw' });
+---
+<picture class={cls}>
+  <source media="(max-width: 760px)" srcset={s.srcSet.attribute} sizes="100vw" width={small.width} height={small.height} />
+  <img src={w.src} srcset={w.srcSet.attribute} sizes={sizes} width={wide.width} height={wide.height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'sync' : 'async'} />
+</picture>

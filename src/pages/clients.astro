@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro';
+import { clientGroups, clients } from '../data/site';
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.png', { eager: true });
+---
+<Base title="Clients | RK Group of Company" description="KPTCL, BESCOM, BWSSB, BDA, Namma Metro, CPWD, KIADB, BHEL, ISRO and other public bodies on the RK Group client list, by sector.">
+  <section class="ph"><Pic view="city" eager alt="City street at night with lit windows and street lights" />
+    <div class="wrap"><div class="sign"><div><h1>Who we work for</h1><p>{clients.length} State and Central Government bodies and undertakings, alongside private organisations.</p></div></div></div>
+  </section>
+  <div class="band"><div class="wrap">
+    {clientGroups.map(g => (
+      <section class="grp"><div><h2>{g.title}</h2><p>{g.note}</p></div>
+        <ul>{g.items.map(c => <li><span><Image src={logos[`../assets/clients/${c.id}.png`].default} alt="" widths={[116, 232]} sizes="116px" format="webp" quality={84} loading="lazy" /></span><div><h3>{c.short}</h3><p>{c.name}</p></div></li>)}</ul>
+      </section>))}
+    <p class="note">Names and logos belong to their respective organisations.</p>
+  </div></div>
+</Base>
+<style>
+  .grp { display: grid; grid-template-columns: 1fr 2fr; gap: 24px clamp(32px, 5vw, 80px); padding-bottom: clamp(48px, 6vw, 88px); } .grp h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); } .grp > div p { margin-top: 10px; color: var(--ink-2); max-width: 22em; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 3vw, 48px); } li { display: grid; grid-template-columns: 116px 1fr; gap: 20px; align-items: center; min-height: 132px; padding: 16px 0; border-top: 1px solid var(--line); } li span { display: grid; place-items: center; } li :global(img) { width: auto; height: auto; max-width: 116px; max-height: 96px; } li p { color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
+  .note { font-size: .95rem; color: var(--ink-2); }
+  @media (max-width: 1000px) { .grp { grid-template-columns: 1fr; } } @media (max-width: 640px) { ul { grid-template-columns: 1fr; } li { grid-template-columns: 92px 1fr; min-height: 112px; } li :global(img) { max-width: 92px; max-height: 80px; } }
+</style>

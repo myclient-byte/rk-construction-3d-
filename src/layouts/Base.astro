@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import font from '../assets/fonts/anek-latin-rk.woff2?url';
+import og from '../assets/world/og-line.png';
+import { getImage } from 'astro:assets';
+import { site, services } from '../data/site';
+interface Props { title: string; description: string; solid?: boolean; cta?: boolean; schema?: object; noindex?: boolean; }
+const { title, description, solid, cta = true, schema, noindex } = Astro.props;
+const base = Astro.site;
+const canonical = base && new URL(Astro.url.pathname, base).href;
+const card = await getImage({ src: og, format: 'jpg', width: 1200, height: 630, quality: 84 });
+const org = {
+  '@context': 'https://schema.org', '@type': ['GeneralContractor', 'Electrician'], name: site.name, slogan: site.tagline, foundingDate: String(site.founded),
+  ...(base && { '@id': new URL('/#org', base).href, url: base.href, logo: new URL('/icon-512.png', base).href, image: new URL(card.src, base).href }),
+  email: site.email, telephone: site.phones[0].tel, areaServed: { '@type': 'State', name: 'Karnataka' },
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: 'Bengaluru', addressRegion: site.address.state, postalCode: site.address.pin, addressCountry: 'IN' },
+  makesOffer: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.intro } })),
+};
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0b46c9" />
+  <meta name="format-detection" content="telephone=no" />
+  {noindex && <meta name="robots" content="noindex" />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="RK Group" />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonical && <meta property="og:url" content={canonical} />}<meta property="og:image" content={base ? new URL(card.src, base).href : card.src} /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema ? [org, schema] : org)} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header solid={solid} />
+  <main id="main"><slot /></main>
+  <Footer cta={cta} />
+</body>
+</html>

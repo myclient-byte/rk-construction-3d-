@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Route from '../components/Route.astro';
+import GlCheck from '../components/GlCheck.astro';
+import Licences from '../components/Licences.astro';
+import ClientWall from '../components/ClientWall.astro';
+import Pic from '../components/Pic.astro';
+import rahul from '../assets/people/rahul.jpg';
+import kruthika from '../assets/people/kruthika.jpg';
+import { people, reasons, clients } from '../data/site';
+const face = { rahul, kruthika } as Record<string, ImageMetadata>;
+---
+<Base title="RK Group of Company | Civil and electrical contractor, Bangalore" description="Class 1 civil contractor and Super Grade electrical contractor in Bangalore. Substations to 400 kV, solar, roads, buildings, smart meters, CCTV and manpower for government and private clients.">
+  <GlCheck slot="head" />
+  <Route />
+
+  <section class="band" aria-labelledby="grade">
+    <div class="wrap two">
+      <div>
+        <h2 id="grade">Super Grade covers every voltage class</h2>
+        <p class="lead">Since 2020, RK has delivered turnkey projects for State and Central Government bodies and for private organisations. It is a Class 1 civil contractor and holds the highest electrical contractor grade in Karnataka.</p>
+        <p style="margin-top:20px"><a class="more" href="/about/">About the company</a></p>
+      </div>
+      <Licences />
+    </div>
+  </section>
+
+  <section class="crew" aria-labelledby="crew-h">
+    <div class="shot"><Pic view="crew" sizes="(max-width: 760px) 100vw, 62vw" alt="Site crew in hard hats and orange vests beside a road at dusk" /></div>
+    <div class="txt"><h2 id="crew-h">People for the job, and for after it</h2>
+      <p>Skilled and semi-skilled labour for projects, and a technical workforce for operation and maintenance once the work is handed over.</p>
+      <div class="btns" style="margin-top:26px"><a class="btn" href="/services/manpower/">See manpower solutions</a></div></div>
+  </section>
+
+  <section class="band" aria-labelledby="cl">
+    <div class="wrap">
+      <div class="head"><h2 id="cl">The {clients.length} public bodies on our client list</h2><p>Power utilities, water boards, metro and rail, city authorities, public works departments and ISRO.<br /><a class="more" href="/clients/">See clients by sector</a></p></div>
+      <ClientWall />
+    </div>
+  </section>
+
+  <section class="blue band" aria-labelledby="why">
+    <div class="wrap two high">
+      <div><h2 id="why">Why clients choose RK</h2><p class="lead">Five values run through every job: safety first, quality always, on-time delivery, innovation and customer focus.</p></div>
+      <ul class="why">{reasons.map(r => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="lead-h">
+    <div class="wrap">
+      <h2 id="lead-h" class="vh">Leadership</h2>
+      <div class="lead2">{people.map(p => (
+        <figure>
+          <Image src={face[p.id]} alt={`Portrait of ${p.name}, ${p.role}`} widths={[300, 582]} sizes="(max-width: 760px) 44vw, 260px" format="webp" quality={84} />
+          <figcaption><h3>{p.name}</h3><p>{p.role}</p><p class="q">{p.pull}</p></figcaption>
+        </figure>))}</div>
+      <p style="margin-top:32px"><a class="more" href="/about/#leadership">Read their messages in full</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px clamp(40px, 7vw, 112px); align-items: center; } .two .lead { margin-top: 22px; } .two.high { align-items: start; }
+  .crew { display: grid; grid-template-columns: 1.65fr 1fr; background: var(--blue); color: #fff; } .crew :global(picture), .crew :global(img) { height: 100%; } .crew :global(img) { width: 100%; object-fit: cover; min-height: 480px; max-height: 680px; object-position: 70% 60%; }
+  .crew .txt { align-self: center; padding: 48px max(var(--gut), calc((100vw - var(--max)) / 2)) 48px clamp(28px, 4vw, 72px); } .crew p { margin-top: 18px; font-size: 1.15rem; } .crew h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); }
+  .head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); } .head .more { display: inline-block; margin-top: 8px; }
+  .why li { padding: 20px 0; border-bottom: 1px solid rgb(255 255 255 / .4); font-size: clamp(1.25rem, 2.1vw, 1.7rem); font-weight: 600; font-stretch: 106%; line-height: 1.25; } .why li:first-child { padding-top: 6px; }
+  .lead2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 88px); } figure { display: grid; grid-template-columns: minmax(150px, 260px) 1fr; gap: 28px; align-items: end; } figure :global(img) { width: 100%; aspect-ratio: 3 / 3.9; object-fit: cover; } figcaption h3 { font-size: 1.7rem; } figcaption p { color: var(--ink-2); } .q { margin-top: 16px; color: var(--ink) !important; font-size: 1.15rem; line-height: 1.4; }
+  @media (max-width: 1000px) { .lead2 { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .two, .crew, .head { grid-template-columns: 1fr; } .crew :global(img) { min-height: 0; max-height: 420px; } .crew .txt { padding: 40px var(--gut) 56px; } }
+  @media (max-width: 480px) { figure { grid-template-columns: 1fr; gap: 16px; } figure :global(img) { max-width: 260px; } }
+</style>

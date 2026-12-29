@@ -1,0 +1,31 @@
+---
+import lockup from '../assets/logo/lockup-white.svg?url';
+import { site, services } from '../data/site';
+const { cta = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+{cta && <section class="cta on-orange" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div><h2 id="cta-h">Have a tender or a site to discuss?</h2>
+      <p>Send the drawings, the bill of quantities or a short description. Tell us where the site is and when work has to start.</p>
+      <div class="btns" style="margin-top:28px"><a class="btn ink" href="/contact/">Send an enquiry</a></div></div>
+    <div class="nums">{site.phones.map(p => <a href={`tel:${p.tel}`}>{p.label}</a>)}<a class="mail" href={`mailto:${site.email}`}>{site.email}</a></div>
+  </div>
+</section>}
+<footer class="foot">
+  <div class="hatch" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="lock" src={lockup} alt="RK Group of Company. Where Innovation Meets Integrity." width="422" height="203" loading="lazy" /><p style="margin-top:22px;max-width:26em">Class 1 civil contractor and Super Grade electrical contractor. State and Central Government projects.</p></div>
+      <nav aria-label="Services"><h2>Services</h2><ul>{services.map(s => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></nav>
+      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#leadership">Leadership</a></li><li><a href="/clients/">Clients</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      <address><h2>Head office</h2><p>{site.address.street},<br />{site.address.city}, {site.address.pinText}</p><div style="margin-top:12px">{site.phones.map(p => <a href={`tel:${p.tel}`}>{p.label}</a>)}<a href={`mailto:${site.email}`}>{site.email}</a><a href={site.map} target="_blank" rel="noopener">Open in Google Maps</a></div></address>
+    </div>
+    <p class="end">© {year} RK Group of Company</p>
+  </div>
+</footer>
+<nav class="thumb" aria-label="Quick contact">
+  <a href={`tel:${site.phones[0].tel}`}>Call</a>
+  {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+  <a href="/contact/">Enquire</a>
+</nav>

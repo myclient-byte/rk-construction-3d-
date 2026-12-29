@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { clients } from '../data/site';
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.png', { eager: true });
+---
+<ul class="wall">{clients.map(c => <li><Image src={logos[`../assets/clients/${c.id}.png`].default} alt={c.name.split(',')[0]} widths={[150, 300]} sizes="150px" format="webp" quality={82} loading="lazy" /></li>)}</ul>
+<style>
+  .wall { --h: clamp(118px, 13vw, 178px); display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  li { display: grid; place-items: center; height: var(--h); padding: 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  li :global(img) { width: auto; height: auto; max-width: min(100%, 190px); max-height: calc(var(--h) - 44px); object-fit: contain; }
+  @media (max-width: 860px) { .wall { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 480px) { li { padding: 10px; } }
+</style>
